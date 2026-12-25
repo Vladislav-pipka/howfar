@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HowFar</title>
+<meta name="claude:search" content="HowFar is a student money planner. You set your savings, help from home and working hours, and a blue road sign shows how many months your money lasts in Riga, Tallinn, Nijmegen and Aarhus, or at a US college. A chart shows the month it runs out, three ways to reach graduation, and a test with bad surprises. White page, blue road sign, dark asphalt band with a yellow line.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top band"><div class="in">
+  <a class="logo" href="#top" id="top">HowFar</a>
+  <div class="tabs" role="group" aria-label="Where do you want to study?">
+    <button id="tab-eu" aria-pressed="true">Europe</button>
+    <button id="tab-us" aria-pressed="false">USA</button>
+  </div>
+</div></header>
+
+<main>
+<section class="band hero"><div class="in">
+  <div class="ask">
+    <h1>How far will your money take you?</h1>
+    <p class="lead" id="lead"></p>
+    <form id="us-form" hidden>
+      <div class="pair">
+        <label>State<select id="us-state"></select></label>
+        <label>Family income a year, $<input id="us-income" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="48000"></label>
+      </div>
+      <label>College<input id="us-college" list="us-colleges" autocomplete="off" placeholder="Start typing a name"><datalist id="us-colleges"></datalist></label>
+      <label>Major<input id="us-major" list="us-majors" autocomplete="off" placeholder="Pick a college first"><datalist id="us-majors"></datalist></label>
+      <button class="go" type="submit">Get the numbers from GradBuddy</button>
+      <p id="us-msg" role="status"></p>
+      <button class="plain" type="button" id="us-example" hidden>Show a saved example instead</button>
+    </form>
+    <div class="sliders" id="sliders"></div>
+  </div>
+  <div class="signbox">
+    <div class="sign" id="sign" role="group" aria-label="Months your money lasts"></div>
+    <div class="posts" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<div id="result">
+<section class="band asphalt" aria-labelledby="say"><div class="in">
+  <h2 id="say"></h2>
+  <p id="say2"></p>
+  <svg id="road" role="img" tabindex="0" aria-describedby="read"></svg>
+  <p id="read" class="read" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="fixes"><div class="in">
+  <h2 id="fix-title"></h2>
+  <div class="three" id="fix"></div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>What if something goes wrong?</h2>
+  <p class="under">Plans fail because of small bad luck. Here is your plan with one problem at a time.</p>
+  <div class="three" id="stress"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 id="hours-title"></h2>
+  <p class="under" id="hours-text"></p>
+  <div class="bars" id="bars" role="group" aria-label="Months reached for each number of working hours a week"></div>
+  <p class="axis">Hours of work a week. Tap a bar to try it.</p>
+</div></section>
+
+<section class="band" id="plan" hidden><div class="in planbox">
+  <h2>What GradBuddy suggests for the whole degree</h2>
+  <p id="plan-title" class="big"></p>
+  <p id="plan-lead"></p>
+  <p id="plan-note"></p>
+  <p><a id="plan-link" target="_blank" rel="noopener">Open this loan plan on GradBuddy</a></p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 id="num-title"></h2>
+  <p class="under">Know a better price? Type it in and everything above changes.</p>
+  <div id="tuition"></div>
+  <table class="stack" id="numbers"></table>
+  <button id="reset" class="plain">Use our numbers again</button>
+  <p id="note"></p>
+</div></section>
+</div>
+
+<section class="band blue"><div class="in about">
+  <div><h2>How it works</h2><p>The page goes through your studies month by month. It adds help from home, your pay after tax and the grant. It takes away rent, food, tuition and moving costs. The first month below zero is your answer.</p></div>
+  <div><h2>What it cannot know</h2><p>Your real rent, your real job and exchange rates. Prices, pay and grants grow by 3% a year here, and the share of pay left after tax is our estimate. Check the official pages before you decide.</p></div>
+  <div><h2>Who made it</h2><p>Vladislavs, a high school student from Riga. The code was written with Claude, an AI tool. The README says exactly what the AI did. Your numbers stay in your browser. In the USA part, your answers go to GradBuddy, which says it stores nothing.</p></div>
+</div></section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

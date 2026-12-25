@@ -1,0 +1,82 @@
+/* Look: a European motorway sign, asphalt and lane paint. Overpass is a free font drawn after road sign lettering. */
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(../fonts/overpass-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(../fonts/overpass-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(../fonts/overpass-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(../fonts/overpass-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161c);--ink:light-dark(#16202b,#f2f5f8);--soft:light-dark(#4b5967,#aebac6);--line:light-dark(#d5dbe1,#35414d);--tint:light-dark(#fff3c4,#2a2718);--field:light-dark(#fff,#1a222b);
+--sign:#0b4fb5;--paint:#ffcf24;--stop:light-dark(#c92a1d,#ff7566);--road:#222931;--link:light-dark(#0b4fb5,#8dbbff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(34px,5vw,64px) max(4vw,16px)}.in{max-width:1180px;margin:0 auto}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(25px,3vw,36px)}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+.under{color:var(--soft);margin-top:8px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+.top{padding-block:14px;border-bottom:1px solid var(--line)}.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:800;font-size:24px;text-decoration:none;color:var(--ink)}
+.tabs{display:flex;border:2px solid var(--sign);border-radius:9px;overflow:hidden}
+.tabs button{border:0;background:none;min-height:44px;padding:4px 20px 0;font-weight:600}.tabs button[aria-pressed=true]{background:var(--sign);color:#fff}
+
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{color:var(--soft);margin-top:14px}
+.sliders{display:grid;gap:18px;margin-top:26px}
+.slider label{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.slider output{font-weight:800;font-size:22px;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sign);cursor:pointer}
+form{display:grid;gap:14px;margin-top:22px}form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px}
+input[type=number],input[list],select{background:var(--field);border:1.5px solid var(--line);border-radius:8px;min-height:46px;padding:6px 12px 2px;font-size:17px;width:100%;font-weight:400}
+.go{background:var(--sign);color:#fff;border:0;border-radius:8px;min-height:50px;padding:4px 18px 0;font-weight:800}.go:disabled{opacity:.6}
+#us-msg{min-height:1.5em;color:var(--soft)}#us-example{justify-self:start}
+
+.sign{background:var(--sign);color:#fff;border-radius:20px;padding:12px;box-shadow:inset 0 0 0 6px var(--sign),inset 0 0 0 10px #fff,0 10px 26px #0003;position:relative;z-index:1}
+.sign button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;color:#fff;text-align:start;padding:12px 16px 9px 10px;border-radius:12px;min-height:66px}
+.sign button+button{border-top:0}
+.sign button[aria-pressed=true]{background:#fff2}
+.sign i{width:0;height:0;border:9px solid transparent;border-inline-start:13px solid var(--paint);opacity:0}.sign [aria-pressed=true] i{opacity:1}
+.sign b{display:block;font-size:clamp(23px,2.7vw,32px);line-height:1.05;font-weight:800}.sign small{font-size:15px;color:#d4e3fb}
+.sign strong{font-size:clamp(32px,3.8vw,46px);line-height:1;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}.sign strong small{display:block;font-weight:600}
+.sign strong.end{background:var(--paint);color:#1b1b12;font-size:19px;padding:11px 12px 7px;border-radius:7px}
+.sign p{padding:26px 22px;font-size:20px}
+.posts{height:44px;margin:0 16%;border-inline:12px solid #8d98a3}
+
+.asphalt{background:var(--road);color:#fff}.asphalt p{color:#c9d2db;margin-top:8px}
+.asphalt h2{font-size:clamp(28px,3.8vw,46px)}.asphalt h2 em{font-style:normal;color:var(--paint)}.asphalt h2 em.bad{color:#ff8073}
+#road{display:block;width:100%;height:330px;margin-top:22px;touch-action:pan-y}
+#road text{font:600 14px Overpass,"Segoe UI",sans-serif;fill:#dfe6ed}
+.read{min-height:3em}.read b{color:#fff}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:26px}
+.three>div{border-top:5px solid var(--sign);padding-top:14px}.three strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.05;font-weight:800;margin-bottom:6px}.three span{color:var(--soft)}
+.tint{background:var(--tint)}.tint .three>div{border-color:var(--ink)}.three strong.bad{color:var(--stop)}
+#stress strong{font-size:clamp(23px,2.5vw,30px)}
+
+.bars{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:clamp(2px,.5vw,6px);align-items:end;height:230px;margin-top:26px}
+.bars button{display:flex;flex-direction:column;justify-content:flex-end;height:100%;border:0;background:none;padding:0;font-size:clamp(13px,1.2vw,15px);line-height:1.3;text-align:center}
+.bars span{display:block;background:light-dark(#9fb0c2,#54677a);border-radius:4px 4px 0 0;min-height:3px}.bars .full span{background:var(--sign)}.bars [aria-pressed=true]{font-weight:800}.bars [aria-pressed=true] span{background:var(--paint);outline:2px solid var(--ink)}
+.axis{color:var(--soft);font-size:15px;margin-top:6px}
+
+.planbox{border:3px solid var(--sign);border-radius:16px;padding:clamp(20px,3vw,34px)}.planbox p{margin-top:10px}.big{font-size:22px;font-weight:600;line-height:1.3}
+
+#tuition{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+#tuition button,.plain{border:2px solid var(--line);background:none;border-radius:8px;min-height:46px;padding:4px 16px 0;font-weight:600}#tuition button[aria-pressed=true]{border-color:var(--sign);background:var(--sign);color:#fff}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px}td,th{text-align:start;padding:9px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:15px;color:var(--soft);font-weight:600}
+td:nth-child(2){width:150px}td:nth-child(3){font-size:15px;color:var(--soft)}
+#note{margin-top:16px;color:var(--soft)}
+
+.blue{background:var(--sign);color:#fff}.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.about h2{font-size:25px;margin-bottom:10px}.about p{color:#e3edfc}
+
+.signbox{align-self:start;position:sticky;top:24px}
+@media(max-width:860px){.signbox{position:static}.hero .in,.about{grid-template-columns:minmax(0,1fr)}.posts{height:26px}}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0;width:auto!important}.stack td:nth-child(3){grid-column:1/-1}}
+@media(max-width:480px){.bars button{font-size:13px;color:transparent}.bars button:nth-child(5n+1),.bars [aria-pressed=true]{color:inherit}.sign button{padding-inline:8px 12px;gap:6px}.sign{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
