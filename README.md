@@ -53,7 +53,7 @@ Prices were checked on 26 December 2026.
 
 ## How AI was used
 
-We say this openly, because it is a big part of the project. The idea, the code, the tests, the texts and the search for prices were made with Claude, an AI model by Anthropic. Vladislavs decided to build it and is responsible for it. Commits made with Claude are marked with `Co-Authored-By: Claude`.
+We say this openly, because it is a big part of the project. The idea, the code, the tests, the texts, the demo video and the search for prices were made with Claude, an AI model by Anthropic. Vladislavs decided to build it and is responsible for it. Commits made with Claude are marked with `Co-Authored-By: Claude`.
 
 ## Licence
 
