@@ -2,6 +2,8 @@
 
 **See the month your study money runs out, before you move.**
 
+Try it: https://vladislav-pipka.github.io/howfar/
+
 Most budget pages give one number for a year. That number hides the problem. A student pays the deposit, the ticket and the tuition in the first weeks, but the first pay and the first grant come months later. HowFar goes through the studies month by month and shows the exact month when the money ends.
 
 ## What it does
