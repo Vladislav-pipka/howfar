@@ -169,6 +169,7 @@ function readMonth(sim, start) {
 const num = (key, label, value, from, step = 5) => ({ key, label, value, from, step });
 function drawNumbers(place, student) {
   const table = $('numbers');
+  $('reset').hidden = !state.edits[place.id] || !Object.keys(state.edits[place.id]).length;
   if (table.contains(document.activeElement)) return; // do not take the field away while the student is typing
   $('num-title').textContent = `The numbers behind ${place.city}`;
   $('tuition').replaceChildren(...(place.tuition.length > 1 ? place.tuition.map((t, i) => {
@@ -202,7 +203,6 @@ function drawNumbers(place, student) {
     };
     return el('tr', {}, el('td', { textContent: r.label }), el('td', {}, input), el('td', {}, link(r.from)));
   })));
-  $('reset').hidden = !state.edits[place.id] || !Object.keys(state.edits[place.id]).length;
   $('note').textContent = isUs() ? 'Costs, grants and pay come from the GradBuddy Plan API. The college bill is split into two payments a year.' : `${place.note} Checked on ${CHECKED}.`;
 }
 
